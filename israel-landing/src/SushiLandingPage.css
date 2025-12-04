@@ -1,0 +1,693 @@
+/* SushiLandingPage.css */
+:root {
+  --bg: #050816;
+  --bg-soft: #0b1020;
+  --accent: #ff6b6b;
+  --accent-soft: rgba(255, 107, 107, 0.12);
+  --accent-strong: #ffb347;
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --border-subtle: rgba(148, 163, 184, 0.3);
+  --radius-xl: 22px;
+  --shadow-soft: 0 18px 50px rgba(15, 23, 42, 0.7);
+  --shadow-small: 0 8px 25px rgba(15, 23, 42, 0.5);
+  --max-width: 1100px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #111827 0, #020617 40%, #000 100%);
+}
+
+.sushi-page {
+  min-height: 100vh;
+  color: var(--text-main);
+  background: radial-gradient(circle at top, #111827 0, #020617 40%, #000 100%);
+  padding: 32px 16px 24px;
+}
+
+/* HERO */
+
+.sushi-hero {
+  max-width: var(--max-width);
+  margin: 0 auto 40px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.sushi-hero-content {
+  padding: 20px 0;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: linear-gradient(to left, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.2));
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.sushi-hero h1 {
+  font-size: clamp(30px, 4vw, 38px);
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+.hero-subtitle {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
+.hero-cta-group.center {
+  justify-content: center;
+}
+
+.hero-note {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.hero-note strong {
+  color: var(--accent-strong);
+}
+
+/* HERO SIDE CARD */
+
+.sushi-hero-card {
+  background: radial-gradient(circle at top left, #1f2937 0, #020617 60%);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  padding: 18px 18px 22px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.sushi-hero-card::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.06), transparent 55%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.sushi-hero-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-card-tag {
+  display: inline-flex;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  margin-bottom: 8px;
+}
+
+.sushi-hero-card h2 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.sushi-hero-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.sushi-hero-card li {
+  margin-bottom: 6px;
+  position: relative;
+  padding-right: 12px;
+}
+
+.sushi-hero-card li::before {
+  content: "•";
+  position: absolute;
+  right: 0;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.hero-card-price {
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+/* BUTTONS */
+
+.btn {
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease,
+    border-color 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #111827;
+  box-shadow: var(--shadow-small);
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 35px rgba(148, 163, 184, 0.6);
+}
+
+.btn.secondary {
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-main);
+}
+
+.btn.secondary:hover {
+  background: rgba(30, 41, 59, 0.95);
+}
+
+.btn.full-width {
+  width: 100%;
+}
+
+/* SECTIONS */
+
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto 40px auto;
+}
+
+.section-alt {
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.2));
+  border-radius: 28px;
+  padding: 26px 18px 28px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.section-title {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.section-subtitle {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* CARDS GRID */
+
+.cards-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.info-card,
+.upgrade-card {
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.9);
+  padding: 14px 14px 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.6);
+}
+
+.info-card h3,
+.upgrade-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.info-card p,
+.upgrade-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.upgrades-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.tag {
+  display: inline-flex;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  margin-bottom: 6px;
+}
+
+.upgrade-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* STEPS */
+
+.steps-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border-radius: 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: radial-gradient(circle at top, rgba(30, 64, 175, 0.2), rgba(15, 23, 42, 0.9));
+}
+
+.step-number {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.step h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.step p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* PRICING */
+
+.section-highlight {
+  display: flex;
+  justify-content: center;
+}
+
+.pricing-card {
+  max-width: 620px;
+  width: 100%;
+  border-radius: 26px;
+  padding: 18px 18px 22px;
+  background: radial-gradient(circle at top, rgba(248, 250, 252, 0.03), #020617);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.pricing-card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.price {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.price-amount {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.price-unit {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.price-note {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.price-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.price-list li {
+  margin-bottom: 4px;
+}
+
+/* CONTACT FORM */
+
+.contact-section {
+  text-align: center;
+}
+
+.contact-text {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.contact-form {
+  margin: 0 auto 16px auto;
+  max-width: 650px;
+  text-align: right;
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  padding: 16px 14px 18px;
+  background: rgba(15, 23, 42, 0.96);
+  box-shadow: var(--shadow-soft);
+}
+
+.form-row {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.form-field input,
+.form-field textarea {
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  padding: 7px 9px;
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--text-main);
+  font-size: 13px;
+  outline: none;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4);
+}
+
+.contact-direct {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.contact-direct a {
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+.contact-direct a:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+.footer {
+  max-width: var(--max-width);
+  margin: 14px auto 0 auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(31, 41, 55, 0.9);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 720px) {
+  .cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .sushi-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sushi-hero-card {
+    order: -1;
+  }
+}
+/* --- סליידר תמונה בכרטיס הימני --- */
+
+.hero-image-wrapper {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.hero-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-image-indicators {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.8);
+  background: rgba(15, 23, 42, 0.7);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-dot-active {
+  background: #fbbf24;
+  width: 13px;
+}
+
+/* --- גלריית אירועים --- */
+
+.gallery-section {
+  margin-top: 8px;
+}
+
+.gallery-layout {
+  display: grid;
+  gap: 14px;
+}
+
+.gallery-main {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 16px 35px rgba(15, 23, 42, 0.85);
+}
+
+.gallery-main-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-caption {
+  margin: 6px 10px 10px;
+  font-size: 13px;
+  color: #e5e7eb;
+}
+
+.gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gallery-thumb-btn {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background: transparent;
+  flex: 1 0 80px;
+  max-width: 120px;
+}
+
+.gallery-thumb-image {
+  width: 100%;
+  height: 70px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-thumb-active {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.7);
+}
+
+/* במסכים גדולים יותר: גלריה דו-טורית */
+@media (min-width: 720px) {
+  .gallery-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+    align-items: flex-start;
+  }
+}
+
+
+
+
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(16px);
+  background: linear-gradient(to left, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.75));
+  border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+  margin-bottom: 18px;
+}
+
+.top-nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 8px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #f97316, #b91c1c);
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9);
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-links button {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.nav-links button:hover {
+  color: #e5e7eb;
+}
+
+.nav-cta {
+  font-size: 13px;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+}
+
+.nav-cta:hover {
+  background: rgba(30, 64, 175, 0.9);
+}
+
+/* במסכים קטנים לשבור שורות יפה */
+@media (max-width: 720px) {
+  .top-nav-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-links {
+    order: 2;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
